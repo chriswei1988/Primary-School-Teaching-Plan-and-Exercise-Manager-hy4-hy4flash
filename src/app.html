@@ -227,6 +227,7 @@ button{cursor:pointer}
             <div class="card-head"><h2>试题设置</h2></div>
             <div class="field"><label>试卷标题</label><input type="text" id="examTitle" placeholder="留空则自动生成"></div>
             <div class="field"><label>组卷模式</label><select id="examMode"><option value="selected">按所选知识点组卷</option><option value="unit">按单元生成 10 套卷</option></select></div>
+            <div class="field" id="pointSetField"><label>知识点套卷（每个知识点备选 10 套）</label><select id="examPointSet"></select></div>
             <div class="field" id="unitSetField" style="display:none"><label>单元 / 套卷</label>
               <select id="examUnit" style="margin-bottom:6px"></select>
               <select id="examSet"></select>
@@ -239,6 +240,8 @@ button{cursor:pointer}
               <label class="checkline"><input type="checkbox" class="qtype" value="choice" checked>选择题<input type="number" class="qcount" data-type="choice" value="4" min="0" max="30"></label>
               <label class="checkline"><input type="checkbox" class="qtype" value="short" checked>简答题<input type="number" class="qcount" data-type="short" value="2" min="0" max="30"></label>
               <label class="checkline"><input type="checkbox" class="qtype" value="apply" checked>综合应用题<input type="number" class="qcount" data-type="apply" value="2" min="0" max="30"></label>
+              <label class="checkline"><input type="checkbox" class="qtype" value="reading">阅读理解题<input type="number" class="qcount" data-type="reading" value="0" min="0" max="30"></label>
+              <label class="checkline"><input type="checkbox" class="qtype" value="cloze">完形填空题<input type="number" class="qcount" data-type="cloze" value="0" min="0" max="30"></label>
               <div class="hint" id="examTotal" style="margin-top:6px">合计 15 题</div>
             </div>
             <label class="checkline"><input type="checkbox" id="showAnswer" checked>生成参考答案与解析（试卷末尾另起一页）</label>
@@ -266,9 +269,9 @@ button{cursor:pointer}
   <h2>使用说明</h2>
   <ol>
     <li>左侧依次选择学科、年级、册次，中间会列出该册各单元的知识点。</li>
-    <li>勾选需要讲解或考查的知识点，支持跨单元、跨册累计选择；底部悬浮条可快速前往生成。</li>
+    <li>勾选需要讲解或考查的知识点，支持跨单元、跨册累计选择；语文、数学、英语三科知识点互斥，切换学科时会自动清空其他学科已选知识点。底部悬浮条可快速前往生成。</li>
     <li>“生成教案”会按所选知识点输出教学目标、重难点、教学过程、板书设计与作业布置。</li>
-    <li>“生成试题”可在每种题型后单独设置题量，也可用总题量一键平均分配；组卷时优先从补充题库中挑选与所选知识点匹配的题目，不足部分按知识点动态编题；每次生成题目都会重新随机，并尽量不重复同一种题目。简答题和综合应用题下方留有书写横线，勾选“生成参考答案与解析”后会在试卷末尾另起一页附答案。组卷模式选“按单元生成 10 套卷”时，每个单元可指定第 1—10 套，也可一次生成全部 10 套，每套固定种子、互不重复。</li>
+    <li>“生成试题”可在每种题型后单独设置题量，也可用总题量一键平均分配；语文和英语可勾选阅读理解题、完形填空题，数学不提供这两类题型。组卷时优先从补充题库中挑选与所选知识点匹配的题目，不足部分按知识点动态编题；每次生成题目都会重新随机，并尽量不重复同一种题目。按所选知识点组卷时可为每个知识点选择第 1—10 套备选题（含参考答案），也可一次生成全部 10 套；按单元生成 10 套卷时同样可指定套号。简答题、综合应用题、阅读理解和完形填空下方留有书写横线，勾选“生成参考答案与解析”后会在试卷末尾另起一页附答案。</li>
     <li>结果可复制为纯文本、下载为 Word 文档，或打印 / 另存为 PDF。</li>
   </ol>
   <p class="hint">说明：知识点依据人教版 / 统编版小学教材常见目录整理，供备课参考；不同年份印次单元编排可能略有差异，可按实际教材调整。</p>
@@ -307,13 +310,14 @@ SUBJECTS.forEach(function(s){
   });
 });
 
+var initialSubject = SUBJECTS[0] || "";
 var savedIds = [];
 try{savedIds = JSON.parse(localStorage.getItem("kb_selected")||"[]");}catch(e){savedIds=[];}
 var state = {
-  subject: SUBJECTS[0] || "",
+  subject: initialSubject,
   grade: "1",
   semester: "上",
-  selected: new Set(savedIds.filter(function(id){return !!INDEX[id];})),
+  selected: new Set(savedIds.filter(function(id){return !!INDEX[id]&&(!initialSubject||INDEX[id].subject===initialSubject);})),
   tab: "select",
   lessonHTML: "",
   examHTML: ""
@@ -323,6 +327,12 @@ var $ = function(id){return document.getElementById(id);};
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove("on");},1800);}
 function save(){try{localStorage.setItem("kb_selected",JSON.stringify(Array.from(state.selected)));}catch(e){}}
+function enforceSubject(s){
+  var removed=0;
+  Array.from(state.selected).forEach(function(id){var p=INDEX[id];if(p&&p.subject!==s){state.selected.delete(id);removed++;}});
+  if(removed)save();
+  return removed;
+}
 function selectedPoints(){return Array.from(state.selected).map(function(id){return INDEX[id];}).filter(Boolean);}
 function currentUnits(){var gs=DATA[state.subject].grades||{};return (gs[state.grade]&&gs[state.grade][state.semester])||[];}
 function bookPoints(){var out=[];currentUnits().forEach(function(u,ui){u.points.forEach(function(p,pi){out.push(INDEX[[state.subject,state.grade,state.semester,ui,pi].join("|")]);});});return out;}
@@ -433,15 +443,20 @@ function genQuestion(p,type,variant){
     var body=p.concept.replace(k,"＿＿＿＿");
     var fs=[body+"（　）",'围绕“'+p.title+'”补全句子：'+body+'。','“'+p.title+'”可以用一句话概括为：'+p.concept.replace(k,"（　　）"),
       '根据“'+p.title+'”完成填空：'+body+'。','请补写下面句子中的空缺（与“'+p.title+'”有关）：'+body+'。',
-      '关于“'+p.title+'”，下面这句话缺了一个关键词：'+body+'。'];
-    q.stem=fs[v%6];q.answer=k;
+      '关于“'+p.title+'”，下面这句话缺了一个关键词：'+body+'。',
+      '读句子，把“'+p.title+'”的关键内容补充完整：'+body+'。',
+      '结合“'+p.title+'”，在横线上填写恰当的词语：'+body+'。',
+      '“'+p.title+'”的要点是：'+p.concept.replace(k,"＿＿＿＿")+'。',
+      '请把下面句子补充完整（答案与“'+p.title+'”有关）：'+body+'。'];
+    q.stem=fs[v%10];q.answer=k;
   }else if(type==="judge"){
     var wrongCands=pool.filter(function(x){return x.key&&x.key!==k;});
     var wrong=wrongCands.length?pick(wrongCands).key:"其他方法";
     var falseStem=p.concept.indexOf(k)>=0?p.concept.replace(k,wrong):p.concept.replace(p.title,wrong);
     var ok=v%2===0;
-    var prefix=["","判断：","下列说法是否正确？","请判断下面说法：","关于“"+p.title+"”，判断：","先判断再说明理由："];
-    q.stem=prefix[v%6]+(ok?p.concept:falseStem)+"（　）";
+    var prefix=["","判断：","下列说法是否正确？","请判断下面说法：","关于“"+p.title+"”，判断：","先判断再说明理由：",
+      "读一读，判断对错：","下面的说法正确吗？","请根据“"+p.title+"”作出判断：","判断并订正下面的说法："];
+    q.stem=prefix[v%10]+(ok?p.concept:falseStem)+"（　）";
     q.answer=ok?"√":"×";
     q.why=ok?"表述正确。"+p.concept:"错误。正确说法："+p.concept;
   }else if(type==="choice"){
@@ -451,25 +466,64 @@ function genQuestion(p,type,variant){
     var right=opts[0];opts=shuffle(opts);
     var stems=['关于“'+p.title+'”，下列说法正确的是（　）。','下面关于“'+p.title+'”的表述，正确的一项是（　）。',
       '关于“'+p.title+'”，以下说法正确的一项是（　）。','下面说法中正确的一项是（　）。请结合“'+p.title+'”判断。',
-      '对“'+p.title+'”的描述，正确的是（　）。','下列关于“'+p.title+'”的表述，正确的是（　）。'];
-    q.stem=stems[v%6];
+      '对“'+p.title+'”的描述，正确的是（　）。','下列关于“'+p.title+'”的表述，正确的是（　）。',
+      '下列说法符合“'+p.title+'”的一项是（　）。','请选出对“'+p.title+'”解释正确的一项（　）。',
+      '关于“'+p.title+'”，哪个选项是正确的？（　）','下面四个选项中，正确的一项是（　）。'];
+    q.stem=stems[v%10];
     q.opts=opts.map(function(o,i){return "ABCD"[i]+"．"+o;});
     q.answer="ABCD"[opts.indexOf(right)];
     q.why="正确答案："+q.answer+"。"+p.concept;
   }else if(type==="short"){
     var stems2=['请简要说明“'+p.title+'”的含义，并写出一个例子。','用自己的话说说“'+p.title+'”是什么，再举例说明。',
       '什么是“'+p.title+'”？请结合例子回答。','请解释“'+p.title+'”，并举一个例子。','说说“'+p.title+'”的要点，再举一例。',
-      '结合实例，说明“'+p.title+'”的意思。'];
-    q.stem=stems2[v%6];
+      '结合实例，说明“'+p.title+'”的意思。','你能说说“'+p.title+'”为什么重要吗？请举例。',
+      '请概括“'+p.title+'”的主要内容，再举一个例子。','根据“'+p.title+'”回答：它是什么？怎么用？',
+      '请用两三句话说明“'+p.title+'”，并给出一个具体例子。'];
+    q.stem=stems2[v%10];
     q.answer=p.concept+(p.example?" 例如："+p.example:"");
+  }else if(type==="reading"){
+    var en=p.subject==="英语";
+    var material=p.example||p.concept;
+    var asks=[
+      en?"（1）What is the text about? （2）Which words are important?":"（1）这段话主要讲了什么？（2）“"+k+"”在文中指什么？",
+      en?"（1）Who is mentioned? （2）What does the text tell us?":"（1）材料中有哪几个要点？（2）请解释“"+k+"”的意思。",
+      en?"（1）Read and find the key sentence. （2）Why is it important?":"（1）找出材料中的关键句。（2）关键句与“"+p.title+"”有什么关系？",
+      en?"（1）Answer in one sentence. （2）Give an example.":"（1）用一句话概括材料内容。（2）再举一个类似例子。",
+      en?"（1）What do you learn? （2）How do you know?":"（1）你从材料中学到了什么？（2）从哪里可以看出来？",
+      en?"（1）True or false: the text is about "+p.title+". （2）Why?":"（1）材料是围绕“"+p.title+"”写的吗？（2）说明理由。",
+      en?"（1）Find the word for the blank. （2）Translate one sentence.":"（1）材料中最能体现“"+p.title+"”的词是什么？（2）翻译其中一句话。",
+      en?"（1）What is the main idea? （2）What is the purpose?":"（1）材料的主要意思是什么？（2）作者想告诉我们什么？",
+      en?"（1）Who says what? （2）What can you infer?":"（1）材料中提到了哪些信息？（2）你能推断出什么？",
+      en?"（1）Summarize the text. （2）Use “"+k+"” in a sentence.":"（1）概括材料内容。（2）用“"+k+"”说一句话。"
+    ];
+    q.stem=(en?"Read the text and answer the questions.":"阅读材料，回答问题。")+"\n"+material+"\n"+asks[v%10];
+    q.answer="（1）"+p.concept+"（2）"+k+(p.example?" 参考例子："+p.example:"");
+    q.why="从材料中提取关键信息，考查对“"+p.title+"”的理解。";
+  }else if(type==="cloze"){
+    var ex=(p.example||"").split("  ")[0]||p.example||"";
+    var body=p.concept.replace(k,"①");
+    var extra=ex?ex.replace(k,"②"):"结合“"+p.title+"”补全句子②。";
+    var words=[k,p.title,p.concept.slice(0,2)||"要点",ex?ex.slice(0,2):"方法"];
+    var uniq=[];words.forEach(function(w){if(w&&uniq.indexOf(w)<0)uniq.push(w);});
+    while(uniq.length<4)uniq.push("其他表达");
+    var leads=["根据语境补全下面的空格。","Read and complete the blanks.","Choose the right words for the blanks.",
+      "读一读，选择合适的词语填空。","根据“"+p.title+"”补全句子。","Complete the passage with proper words.",
+      "把恰当的词语填入横线处。","Fill in the blanks with the words below.","结合上下文完成填空。","根据所给提示补全下面的句子。"];
+    q.stem=leads[v%10]+"\n"+body+"\n"+extra+"\n备选词："+uniq.slice(0,4).join(" / ");
+    q.answer="①"+k+" ②"+(ex&&ex.indexOf(k)>=0?k:p.title);
+    q.why="根据上下文和“"+p.title+"”的含义选择恰当的词语。";
   }else{
     var stems3=['结合'+(p.example?"下面的例子":"生活或学习情境")+'，说说怎样运用“'+p.title+'”完成'+act+'。'+(p.example?"\n例子："+p.example:""),
       '请设计一个小任务，说明怎样运用“'+p.title+'”完成'+act+'。'+(p.example?"\n参考材料："+p.example:""),
       '先判断下面的例子是否正确运用了“'+p.title+'”，再说明理由。'+(p.example?"\n例子："+p.example:""),
       '围绕“'+p.title+'”编一道'+(p.subject==="数学"?"应用题":p.subject==="英语"?"情景对话":"表达题")+'并作答。',
       '请举例说明“'+p.title+'”在'+(p.subject==="英语"?"真实交际":p.subject==="数学"?"生活情境":"阅读与写作")+'中的运用。',
-      '根据“'+p.title+'”完成一个'+(p.subject==="英语"?"问答任务":p.subject==="数学"?"解决实际问题的任务":"读写任务")+'，并写出过程。'];
-    q.stem=stems3[v%6];
+      '根据“'+p.title+'”完成一个'+(p.subject==="英语"?"问答任务":p.subject==="数学"?"解决实际问题的任务":"读写任务")+'，并写出过程。',
+      '假如你要向同学介绍“'+p.title+'”，你会怎么说？请写下来。',
+      '请从生活中找一个例子，说明“'+p.title+'”可以怎样使用。',
+      '围绕“'+p.title+'”提出一个问题，并写出你的回答。',
+      '比较“'+p.title+'”和其他相近内容，说说它们有什么不同。'];
+    q.stem=stems3[v%10];
     q.answer="要点："+p.concept+(p.example?" 参考示例："+p.example:"")+" 能结合具体情境说出理由即可。";
   }
   q.point=p.title;return q;
@@ -528,7 +582,9 @@ function buildExamCore(params){
   var level=$("examLevel").value;
   var chosen=Array.prototype.slice.call(document.querySelectorAll(".qtype:checked")).map(function(x){return x.value;});
   if(!chosen.length){chosen=["fill","judge","choice","short"];}
-  var order={"基础":["fill","judge","short","choice","apply"],"中等":["fill","choice","judge","short","apply"],"综合":["choice","apply","short","judge","fill"]}[level]||["fill","judge","choice","short","apply"];
+  var langOnly=pts[0]&&pts[0].subject!=="数学";
+  if(!langOnly)chosen=chosen.filter(function(t){return t!=="reading"&&t!=="cloze";});
+  var order={"基础":["fill","judge","short","choice","apply","reading","cloze"],"中等":["fill","choice","judge","short","apply","reading","cloze"],"综合":["choice","apply","short","judge","fill","reading","cloze"]}[level]||["fill","judge","choice","short","apply","reading","cloze"];
   var counts={};
   Array.prototype.slice.call(document.querySelectorAll(".qcount")).forEach(function(inp){counts[inp.dataset.type]=Math.max(0,parseInt(inp.value,10)||0);});
   var types=[];
@@ -554,25 +610,25 @@ function buildExamCore(params){
       var minPool=pts.filter(function(p){return (useCount[p.id]||0)===min;});
       var p=pick(minPool);
       useCount[p.id]=(useCount[p.id]||0)+1;
-      q=genQuestion(p,type,nextVariant(variant,type,6));
+      q=genQuestion(p,type,nextVariant(variant,type,10));
     }
     var skey=(q.stem||"").slice(0,40);
     var tried=0;
     while(usedStems[skey]&&tried<10){
       var p2=pick(pts);
-      q=genQuestion(p2,type,Math.floor(rng()*6));
+      q=genQuestion(p2,type,Math.floor(rng()*10));
       skey=(q.stem||"").slice(0,40);
       tried++;
     }
     usedStems[skey]=1;
     qs.push(q);
   }
-  var weight={fill:3,judge:2,choice:3,short:6,apply:8};
+  var weight={fill:3,judge:2,choice:3,short:6,apply:8,reading:10,cloze:8};
   var raw=qs.reduce(function(s,q){return s+(weight[q.type]||3);},0);
   var scores=qs.map(function(q){return Math.max(1,Math.round(100*(weight[q.type]||3)/raw));});
   var diff=100-scores.reduce(function(a,b){return a+b;},0);
   scores[scores.length-1]+=diff;
-  var names={fill:"填空题",judge:"判断题",choice:"选择题",short:"简答题",apply:"综合应用题"};
+  var names={fill:"填空题",judge:"判断题",choice:"选择题",short:"简答题",apply:"综合应用题",reading:"阅读理解题",cloze:"完形填空题"};
   var groups=[];qs.forEach(function(q,i){q.no=i+1;q.score=scores[i];var g=groups.filter(function(x){return x.type===q.type;})[0];if(!g){g={type:q.type,items:[]};groups.push(g);}g.items.push(q);});
   var showAns=$("showAnswer").checked;
   var subtitle=params.subtitle||(state.grade+"年级"+state.semester+"册 · 共 "+count+" 题 · 满分 100 分 · 建议用时 40 分钟");
@@ -587,7 +643,7 @@ function buildExamCore(params){
       h.push('<li class="q q-'+q.type+'"><div class="stem">'+esc(q.stem).replace(/\n/g,"<br>")+'（'+q.score+'分）</div>');
       if(q.opts)h.push('<div class="opts">'+q.opts.map(function(o){return '<div>'+esc(o)+'</div>';}).join("")+'</div>');
       if(q.type==="judge"||q.type==="fill")h.push('<div class="hint">（填 “√/×” 或答案）</div>');
-      var lines={fill:0,judge:0,choice:0,short:4,apply:6}[q.type];
+      var lines={fill:0,judge:0,choice:0,short:4,apply:6,reading:6,cloze:4}[q.type];
       if(lines&&lines>0)h.push('<div class="write-lines" style="height:'+(lines*27)+'px"></div>');
       h.push('</li>');
     });
@@ -616,14 +672,14 @@ function downloadDoc(title,html){
 }
 
 /* ---------- 事件 ---------- */
-$("subjectSeg").addEventListener("click",function(e){var b=e.target.closest("button[data-s]");if(!b)return;state.subject=b.dataset.s;renderSide();renderUnits();});
+$("subjectSeg").addEventListener("click",function(e){var b=e.target.closest("button[data-s]");if(!b)return;var removed=enforceSubject(b.dataset.s);state.subject=b.dataset.s;renderSide();renderUnits();if(removed)toast("已清空其他学科知识点（三科互斥）");});
 $("gradeSeg").addEventListener("click",function(e){var b=e.target.closest("button[data-g]");if(!b)return;state.grade=b.dataset.g;renderSide();renderUnits();});
 $("semesterSeg").addEventListener("click",function(e){var b=e.target.closest("button[data-m]");if(!b)return;state.semester=b.dataset.m;renderSide();renderUnits();});
 document.querySelector(".tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-tab]");if(!b)return;goTab(b.dataset.tab);});
 function goTab(tab){state.tab=tab;document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.tab===tab);});document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.id==="pane-"+tab);});window.scrollTo({top:0,behavior:"smooth"});}
 $("unitGrid").addEventListener("change",function(e){
   var lab=e.target.closest(".point");if(!lab)return;
-  if(e.target.checked)state.selected.add(lab.dataset.id);else state.selected.delete(lab.dataset.id);
+  if(e.target.checked){enforceSubject(state.subject);state.selected.add(lab.dataset.id);}else state.selected.delete(lab.dataset.id);
   lab.classList.toggle("on",e.target.checked);save();renderSide();
 });
 $("unitGrid").addEventListener("click",function(e){
@@ -671,6 +727,7 @@ function populateExamUnits(){
 $("examMode").addEventListener("change",function(){
   var unitMode=$("examMode").value==="unit";
   $("unitSetField").style.display=unitMode?"":"none";
+  $("pointSetField").style.display=unitMode?"none":"";
   if(unitMode&&!$("examUnit").options.length)populateExamUnits();
 });
 $("genExam").addEventListener("click",function(){
@@ -696,8 +753,26 @@ $("genExam").addEventListener("click",function(){
     html=parts.join('<div style="page-break-before:always"></div>');
     title=base+(sel==="all"?"（10套）":"（第"+sel+"套）");
   }else{
-    var r=buildExam();if(!r){toast("请先勾选知识点");goTab("select");return;}
-    html=r.html;title=r.title;
+    var pts=selectedPoints();if(!pts.length){toast("请先勾选知识点");goTab("select");return;}
+    var base=($("examTitle").value||"").trim()||(state.grade+"年级"+state.semester+"册"+state.subject+"知识点达标测试");
+    var sel=$("examPointSet").value;
+    var ids=pts.map(function(p){return p.id;}).join(",");
+    if(sel==="all"){
+      var parts=[],usedBank=[],usedStems={};
+      for(var n=1;n<=10;n++){
+        var seed=hashSeed([state.subject,"point",ids,n].join("|"));
+        var subtitle=state.grade+"年级"+state.semester+"册 · 所选知识点 · 第"+n+"套 · 共"+currentTotal()+"题 · 满分100分";
+        var r=buildExam({points:pts,seed:seed,title:base+"（第"+n+"套）",subtitle:subtitle,usedBank:usedBank,usedStems:usedStems});
+        if(r)parts.push(r.html);
+      }
+      if(!parts.length){toast("生成失败");return;}
+      html=parts.join('<div style="page-break-before:always"></div>');title=base+"（知识点10套）";
+    }else{
+      var subtitle2=state.grade+"年级"+state.semester+"册 · 所选知识点 · 第"+sel+"套 · 共"+currentTotal()+"题 · 满分100分";
+      var r2=buildExam({points:pts,title:base+"（第"+sel+"套）",subtitle:subtitle2});
+      if(!r2){toast("生成失败");return;}
+      html=r2.html;title=r2.title;
+    }
   }
   state.examHTML=html;$("examPaper").innerHTML=html;toast("试卷已生成");
 });
@@ -716,6 +791,10 @@ $("helpMask").addEventListener("click",function(e){if(e.target===$("helpMask"))$
   for(var i=1;i<=10;i++)opts+='<option value="'+i+'">第 '+i+' 套</option>';
   opts+='<option value="all">全部 10 套</option>';
   $("examSet").innerHTML=opts;
+  var popts="";
+  for(var j=1;j<=10;j++)popts+='<option value="'+j+'">第 '+j+' 套</option>';
+  popts+='<option value="all">全部 10 套</option>';
+  $("examPointSet").innerHTML=popts;
 })();
 renderSide();renderUnits();
 })();

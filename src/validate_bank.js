@@ -13,7 +13,7 @@ for (const f of files) {
 const bank = sandbox.window.KB_BANK || [];
 const errors = [], warns = [];
 const stats = {};
-const types = ['fill','judge','choice','short','apply'];
+const types = ['fill','judge','choice','short','apply','reading','cloze'];
 const seen = new Set();
 bank.forEach((q,i)=>{
   const w = `第${i+1}题 [${q.subject}/${q.grade}/${q.type}]`;

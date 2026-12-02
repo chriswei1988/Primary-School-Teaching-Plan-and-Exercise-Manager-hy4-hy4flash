@@ -641,3 +641,246 @@ window.KB_BANK.push(
     "why": "围绕过去的活动，用动词过去式写 3 句话即可。"
   }
 );
+
+window.KB_BANK.push(
+  {
+    "subject": "英语",
+    "grade": "1",
+    "type": "reading",
+    "tags": ["数字", "颜色"],
+    "stem": "读一读，回答问题。\nHello! I am Amy. I am six. I like red. My bag is red.\n（1）Amy 几岁了？\n（2）Amy 的书包是什么颜色？",
+    "options": [],
+    "answer": "（1）六岁（six）（2）红色（red）",
+    "why": "短文中有 I am six 和 My bag is red，可知 Amy 六岁、书包是红色。"
+  },
+  {
+    "subject": "英语",
+    "grade": "1",
+    "type": "reading",
+    "tags": ["问候语", "情景交际"],
+    "stem": "读对话，回答问题。\nA: Hello, I'm Tom. What's your name?\nB: My name is Lily.\nA: Nice to meet you!\nB: Nice to meet you, too!\n（1）男孩叫什么名字？\n（2）女孩叫什么名字？",
+    "options": [],
+    "answer": "（1）Tom（汤姆）（2）Lily（莉莉）",
+    "why": "对话中 Tom 自我介绍，Lily 说出自己的名字。"
+  },
+  {
+    "subject": "英语",
+    "grade": "1",
+    "type": "cloze",
+    "tags": ["be动词", "颜色"],
+    "stem": "读短文，选词填空。\nHello! I ① Amy. I am six years old. I like red. Look! This is my ② . It is ③ . I like my bag very much. What ④ you? What colour do you like?\nWord bank: am / bag / red / about",
+    "options": [],
+    "answer": "①am ②bag ③red ④about",
+    "why": "①I 后 be 动词用 am；②This is my 后接名词 bag；③颜色用 red；④What about you 意为“你呢”。"
+  },
+  {
+    "subject": "英语",
+    "grade": "1",
+    "type": "cloze",
+    "tags": ["数字", "动物"],
+    "stem": "读短文，选词填空。\nLook at me! I am Sam. I am ① years old. I have a ② . It is yellow and small. I like ③ very much. Do you like ducks? Yes, I ④ . I have a duck, too.\nWord bank: seven / duck / ducks / do",
+    "options": [],
+    "answer": "①seven ②duck ③ducks ④do",
+    "why": "①表示年龄用数字 seven；②a 后接单数名词 duck；③like 后接复数 ducks 表示一类；④Do you...? 的肯定回答用 Yes, I do."
+  },
+  {
+    "subject": "英语",
+    "grade": "2",
+    "type": "reading",
+    "tags": ["动物", "身体部位"],
+    "stem": "读短文，回答问题。\nI am Mike. I have a cat. The cat is white. It has two big eyes and small ears. It likes fish. It can run fast. I like my cat very much.\n（1）Mike 的猫是什么颜色？\n（2）猫喜欢吃什么？",
+    "options": [],
+    "answer": "（1）白色（white）（2）鱼（fish）",
+    "why": "短文中 The cat is white 和 It likes fish 告诉我们猫是白色、喜欢吃鱼。"
+  },
+  {
+    "subject": "英语",
+    "grade": "2",
+    "type": "reading",
+    "tags": ["食物", "致谢"],
+    "stem": "读对话，回答问题。\nA: Have some bread, please. It is nice.\nB: Thank you. I like bread very much. What do you like?\nA: I like milk and eggs. I don't like bread.\n（1）B 喜欢吃什么？\n（2）A 喜欢什么？",
+    "options": [],
+    "answer": "（1）面包（bread）（2）牛奶和鸡蛋（milk and eggs）",
+    "why": "B 说 I like bread，A 说 I like milk and eggs，据此作答。"
+  },
+  {
+    "subject": "英语",
+    "grade": "2",
+    "type": "cloze",
+    "tags": ["身体部位", "情态动词"],
+    "stem": "读短文，选词填空。\nHello! I am Sarah. Look at my ① . It is big. I have a ② and two eyes. My hair is black. I can ③ and dance. I go to school ④ bike every day.\nWord bank: body / nose / sing / by",
+    "options": [],
+    "answer": "①body ②nose ③sing ④by",
+    "why": "①Look at my body 介绍身体；②a 后接单数名词 nose；③can 后接动词原形 sing；④by bike 意为骑自行车。"
+  },
+  {
+    "subject": "英语",
+    "grade": "2",
+    "type": "cloze",
+    "tags": ["动物", "一般现在时"],
+    "stem": "读短文，选词填空。\nI am John. I like ① very much. I have a dog and a ② . The dog is big. The cat is ③ . They are my good friends at home. I ④ them every day.\nWord bank: animals / cat / small / feed",
+    "options": [],
+    "answer": "①animals ②cat ③small ④feed",
+    "why": "①like animals 表示喜欢动物；②a 后接单数 cat；③与 big 相对用 small；④feed them 意为喂养它们。"
+  },
+  {
+    "subject": "英语",
+    "grade": "3",
+    "type": "reading",
+    "tags": ["颜色", "第三人称单数"],
+    "stem": "读短文，回答问题。\nHello! I am Chen Jie. I am nine. I have a new friend. Her name is Amy. She is from the UK. She has long hair and big eyes. She likes blue. We are happy together.\n（1）Where is Amy from?\n（2）What colour does Amy like?",
+    "options": [],
+    "answer": "（1）She is from the UK.（英国）（2）She likes blue.（蓝色）",
+    "why": "短文说 She is from the UK 和 She likes blue，可得出答案。"
+  },
+  {
+    "subject": "英语",
+    "grade": "3",
+    "type": "reading",
+    "tags": ["There be句型", "数字"],
+    "stem": "读短文，回答问题。\nLook at my classroom. It is big and clean. There are forty desks and chairs in it. The blackboard is black. The windows are bright. I like my classroom very much.\n（1）教室里有几张桌子？\n（2）黑板是什么颜色？",
+    "options": [],
+    "answer": "（1）四十张（forty）（2）黑色（black）",
+    "why": "短文中 There are forty desks 和 The blackboard is black 提供了答案。"
+  },
+  {
+    "subject": "英语",
+    "grade": "3",
+    "type": "cloze",
+    "tags": ["be动词", "情态动词"],
+    "stem": "读短文，选词填空。\nMy name is John. I ① a student. I like ② very much. I can swim, but I ③ play basketball. My friend Mike can play ④ well. We often play together after school.\nWord bank: am / swimming / can't / basketball",
+    "options": [],
+    "answer": "①am ②swimming ③can't ④basketball",
+    "why": "①I 后 be 动词用 am；②like 后接动名词 swimming；③but 表转折，用 can't；④play basketball 是固定搭配。"
+  },
+  {
+    "subject": "英语",
+    "grade": "3",
+    "type": "cloze",
+    "tags": ["be动词", "一般现在时"],
+    "stem": "读短文，选词填空。\nI am Lily. I ① in Class One. Miss White is my ② teacher. She has ③ hair. She is kind. We ④ her very much at school. She often tells us interesting stories.\nWord bank: am / English / long / like",
+    "options": [],
+    "answer": "①am ②English ③long ④like",
+    "why": "①I 后用 am；②English teacher 意为英语老师；③long hair 是长发；④like her very much 表示非常喜欢她。"
+  },
+  {
+    "subject": "英语",
+    "grade": "4",
+    "type": "reading",
+    "tags": ["weather", "现在进行时"],
+    "stem": "读短文，回答问题。\nToday is Sunday. It is sunny and warm. We are in the park. My father is reading under the tree. My mother is singing. I am playing football with my dog. We are happy.\n（1）What's the weather like today?\n（2）What is the father doing?",
+    "options": [],
+    "answer": "（1）It's sunny and warm.（晴朗温暖）（2）He is reading under the tree.（在树下看书）",
+    "why": "短文说天气 sunny and warm，父亲正在树下看书。"
+  },
+  {
+    "subject": "英语",
+    "grade": "4",
+    "type": "reading",
+    "tags": ["时间表达", "一般现在时"],
+    "stem": "读短文，回答问题。\nIt's six thirty in the morning. I get up and wash my face. I have breakfast at seven. I go to school at seven thirty. School starts at eight. I have four classes in the morning.\n（1）我几点吃早饭？\n（2）学校几点开始上课？",
+    "options": [],
+    "answer": "（1）七点（at seven）（2）八点（at eight）",
+    "why": "短文中 I have breakfast at seven 和 School starts at eight 给出时间。"
+  },
+  {
+    "subject": "英语",
+    "grade": "4",
+    "type": "cloze",
+    "tags": ["weather", "现在进行时"],
+    "stem": "读短文，选词填空。\nIt is ① today. The sky is grey. I ② at home. My mother is ③ dinner in the kitchen. My father is watching TV. We can't go out, ④ we are still happy.\nWord bank: rainy / stay / cooking / but",
+    "options": [],
+    "answer": "①rainy ②stay ③cooking ④but",
+    "why": "①下雨天用 rainy；②stay at home 意为待在家；③is cooking 是现在进行时；④前后转折用 but。"
+  },
+  {
+    "subject": "英语",
+    "grade": "4",
+    "type": "cloze",
+    "tags": ["There be句型", "介词"],
+    "stem": "读短文，选词填空。\nHello, I am Amy. This is my ① . It's small but nice. There ② a bed, a desk and a chair in it. The desk is ③ the window. I often ④ books at the desk. I like my room.\nWord bank: room / is / near / read",
+    "options": [],
+    "answer": "①room ②is ③near ④read",
+    "why": "①介绍房间用 room；②There be 句型就近原则，a bed 是单数用 is；③near the window 意为在窗户附近；④read books 是读书。"
+  },
+  {
+    "subject": "英语",
+    "grade": "5",
+    "type": "reading",
+    "tags": ["食物", "第三人称单数"],
+    "stem": "读短文，回答问题。\nI am Zhang Peng. I am twelve and strong. I like sports. My favourite food is beef noodles. I often play basketball after school. On weekends, I read books and help my mother. I want to be a doctor.\n（1）What is Zhang Peng's favourite food?\n（2）What does he want to be?",
+    "options": [],
+    "answer": "（1）His favourite food is beef noodles.（牛肉面）（2）He wants to be a doctor.（医生）",
+    "why": "短文说 My favourite food is beef noodles 和 I want to be a doctor。"
+  },
+  {
+    "subject": "英语",
+    "grade": "5",
+    "type": "reading",
+    "tags": ["There be句型", "be动词"],
+    "stem": "读短文，回答问题。\nThere are four people in my family. My father is a busy driver. My mother is a kind nurse. I have a sister. She is three and likes toys. I am a student. I love my family.\n（1）家里有几口人？\n（2）妈妈的职业是什么？",
+    "options": [],
+    "answer": "（1）四口人（four）（2）护士（nurse）",
+    "why": "There are four people 和 My mother is a nurse 提供答案。"
+  },
+  {
+    "subject": "英语",
+    "grade": "5",
+    "type": "cloze",
+    "tags": ["一般现在时", "第三人称单数"],
+    "stem": "读短文，选词填空。\nI am Wu Yifan. I am eleven. I ① up at six thirty every morning. I have milk and bread ② breakfast. I go to school by bike. My friend Robin ③ to school on foot. We ④ hard at school.\nWord bank: get / for / goes / study",
+    "options": [],
+    "answer": "①get ②for ③goes ④study",
+    "why": "①get up 意为起床；②for breakfast 作为早餐；③主语 Robin 是第三人称单数，用 goes；④study hard 是努力学习。"
+  },
+  {
+    "subject": "英语",
+    "grade": "5",
+    "type": "cloze",
+    "tags": ["情态动词", "健康习惯"],
+    "stem": "读短文，选词填空。\nWe should ① good habits. We should ② our hands before meals. We should eat ③ food and do sports every day. We ④ eat too much candy. It's bad for our teeth, too.\nWord bank: have / wash / healthy / shouldn't",
+    "options": [],
+    "answer": "①have ②wash ③healthy ④shouldn't",
+    "why": "①should 后接动词原形 have；②wash our hands 是洗手；③healthy food 是健康食品；④不应该吃太多糖，用 shouldn't。"
+  },
+  {
+    "subject": "英语",
+    "grade": "6",
+    "type": "reading",
+    "tags": ["一般过去时", "特殊疑问句"],
+    "stem": "读短文，回答问题。\nLast weekend was busy but happy. On Saturday, I did my homework and cleaned my room. I played basketball with friends in the afternoon. On Sunday, I visited my grandparents. We had a big dinner. I was tired but happy.\n（1）What did I do on Saturday morning?\n（2）Who did I visit on Sunday?",
+    "options": [],
+    "answer": "（1）I did my homework and cleaned my room.（做作业、打扫房间）（2）I visited my grandparents.（看望祖父母）",
+    "why": "短文用一般过去时叙述，周六做了作业和打扫房间，周日看望了祖父母。"
+  },
+  {
+    "subject": "英语",
+    "grade": "6",
+    "type": "reading",
+    "tags": ["比较级", "than"],
+    "stem": "读短文，回答问题。\nTom and Jim are brothers. Tom is twelve and Jim is ten. Tom is taller and stronger than Jim. Jim is thinner, but he runs faster. They both like football. Tom wants to be a coach and Jim a player.\n（1）谁更高？\n（2）Jim 想成为什么？",
+    "options": [],
+    "answer": "（1）Tom 更高（Tom is taller）（2）他想成为一名运动员（a player）",
+    "why": "短文中 Tom is taller than Jim 和 Jim wants to be a player 给出答案。"
+  },
+  {
+    "subject": "英语",
+    "grade": "6",
+    "type": "cloze",
+    "tags": ["一般过去时", "weather"],
+    "stem": "读短文，选词填空。\nYesterday ① Sunday. I ② to the park with my family in the morning. The weather was ③ and warm. We played games, sang songs and ④ many photos there. We were very happy.\nWord bank: was / went / sunny / took",
+    "options": [],
+    "answer": "①was ②went ③sunny ④took",
+    "why": "①yesterday 表示过去，用 was；②go 的过去式是 went；③天气用形容词 sunny；④take photos 的过去式是 took。"
+  },
+  {
+    "subject": "英语",
+    "grade": "6",
+    "type": "cloze",
+    "tags": ["比较级", "than"],
+    "stem": "读短文，选词填空。\nMy friend Lucy is ① than me. She is also ② . She gets up ③ than me every morning. We both study hard, but she is ④ at maths than me. I want to learn from her.\nWord bank: taller / thinner / earlier / better",
+    "options": [],
+    "answer": "①taller ②thinner ③earlier ④better",
+    "why": "四个空后面都有 than，都要用比较级：taller、thinner、earlier、better。"
+  }
+);
